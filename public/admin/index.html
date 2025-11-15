@@ -6,44 +6,14 @@
     <title>Content Manager</title>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- Include Decap CMS -->
+    <script src="https://unpkg.com/netlify-cms@^2.10.192/dist/netlify-cms.js"></script>
     <script>
-      if (typeof window !== 'undefined') {
-        window.CMS.init({
-          config: {
-            backend: {
-              name: 'github',
-              repo: 'your-username/your-repo',
-              branch: 'main'
-            },
-            media_folder: 'public/uploads',
-            public_folder: '/uploads',
-            publish_mode: 'editorial_workflow',
-            collections: [
-              {
-                name: 'posts',
-                label: 'Posts',
-                folder: 'src/content/posts',
-                create: true,
-                slug: '{{slug}}',
-                extension: 'mdx',
-                format: 'frontmatter',
-                fields: [
-                  { label: 'Title', name: 'title', widget: 'string' },
-                  { label: 'Description', name: 'description', widget: 'text', required: false },
-                  { label: 'Slug', name: 'slug', widget: 'string', required: false },
-                  { label: 'Date', name: 'date', widget: 'datetime' },
-                  { label: 'Updated', name: 'updated', widget: 'datetime', required: false },
-                  { label: 'Author', name: 'author', widget: 'string', required: false },
-                  { label: 'Categories', name: 'categories', widget: 'list', required: false },
-                  { label: 'Tags', name: 'tags', widget: 'list', required: false },
-                  { label: 'Draft', name: 'draft', widget: 'boolean', default: false },
-                  { label: 'Body', name: 'body', widget: 'markdown' }
-                ]
-              }
-            ]
-          }
-        });
+      // Initialize CMS with config.yml
+      if (typeof window !== 'undefined' && window.CMS) {
+        window.CMS.init();
+      } else {
+        console.error('CMS failed to load');
       }
     </script>
   </body>

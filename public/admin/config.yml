@@ -1,6 +1,5 @@
 backend:
-  name: github
-  repo: your-username/your-repo
+  name: git-gateway
   branch: main
 
 media_folder: "public/uploads"
@@ -8,11 +7,8 @@ public_folder: "/uploads"
 
 publish_mode: editorial_workflow
 
-# Enable identity for authentication
 site_url: https://traeblogzjrm.vercel.app
-
-# Git Gateway configuration
-git_gateway: true
+display_url: https://traeblogzjrm.vercel.app
 
 # Collections
 collections:
