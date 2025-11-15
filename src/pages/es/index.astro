@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { useTranslations } from "../../i18n/utils";
+
+const lang = "es";
+const t = useTranslations(lang);
+---
+<BaseLayout title="AHE Blog" description="Blog rápido, ligero y con buen SEO">
+  <h1 class="text-2xl font-bold mb-6">¡Bienvenido al blog!</h1>
+  <p class="text-gray-600 dark:text-gray-300">Pronto habrá contenido en español.</p>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from "astro:content";
+export interface Props { post: CollectionEntry<"posts"> }
+const { post } = Astro.props as Props;
+const { data } = post;
+const slug = data.slug ?? post.slug;
+---
+<article class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition">
+  <h2 class="text-lg font-semibold mb-1"><a href={`/posts/${slug}/`} class="text-gray-900 dark:text-gray-100 hover:text-indigo-600 dark:hover:text-indigo-400">{data.title}</a></h2>
+  {data.description ? <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">{data.description}</p> : null}
+  <small class="text-xs text-gray-500 dark:text-gray-400">{new Date(data.date).toLocaleDateString()}</small>
+</article>

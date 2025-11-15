@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+export interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = "AHE Blog", description = "Fast, light, SEO‑first blog" } = Astro.props as Props;
+const url = Astro.url;
+---
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content={`https://example.com/og/${encodeURIComponent(title)}/${encodeURIComponent(description)}.svg`} />
+    <meta name="twitter:image" content={`https://example.com/og/${encodeURIComponent(title)}/${encodeURIComponent(description)}.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+    <header class="sticky top-0 z-10 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+      <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold text-indigo-600 dark:text-indigo-400">AHE Blog</a>
+        <nav class="flex items-center gap-4">
+          <a href="/" class="text-sm hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+          <a href="/browse" class="text-sm hover:text-indigo-600 dark:hover:text-indigo-400">Browse</a>
+          <a href="/search" class="text-sm hover:text-indigo-600 dark:hover:text-indigo-400">Search</a>
+          <a href="/rss.xml" class="text-sm hover:text-indigo-600 dark:hover:text-indigo-400">RSS</a>
+        </nav>
+      </div>
+    </header>
+    <main class="max-w-4xl mx-auto px-6 py-8">
+      <slot />
+    </main>
+    <footer class="max-w-4xl mx-auto px-6 py-8 text-sm text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800">
+      <p>© {new Date().getFullYear()} AHE Blog. Built with Astro + Tailwind.</p>
+    </footer>
+  </body>
+</html>

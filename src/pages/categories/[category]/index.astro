@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PostCard from "../../../components/PostCard.astro";
+import { getCollection } from "astro:content";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("posts")).filter(p => !p.data.draft);
+  const categories = new Set<string>();
+  posts.forEach(p => p.data.categories.forEach(c => categories.add(c)));
+  return Array.from(categories).map(c => ({ params: { category: c.toLowerCase().replace(/\s+/g, "-") }, props: { category: c } }));
+}
+
+const { category } = Astro.props as { category: string };
+const posts = (await getCollection("posts")).filter(p => !p.data.draft && p.data.categories.includes(category)).sort((a,b) => +b.data.date - +a.data.date);
+---
+<BaseLayout title={`Category: ${category} • AHE Blog`} description={`Posts in ${category}`}>
+  <h1 class="text-2xl font-bold mb-6">Category: {category}</h1>
+  <div class="space-y-4">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+</BaseLayout>

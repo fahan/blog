@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PostCard from "../../../components/PostCard.astro";
+import { getCollection } from "astro:content";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("posts")).filter(p => !p.data.draft);
+  const authors = new Set<string>();
+  posts.forEach(p => p.data.author && authors.add(p.data.author));
+  return Array.from(authors).map(a => ({ params: { author: a.toLowerCase().replace(/\s+/g, "-") }, props: { author: a } }));
+}
+
+const { author } = Astro.props as { author: string };
+const posts = (await getCollection("posts")).filter(p => !p.data.draft && p.data.author === author).sort((a,b) => +b.data.date - +a.data.date);
+---
+<BaseLayout title={`Author: ${author} • AHE Blog`} description={`Posts by ${author}`}>
+  <h1 class="text-2xl font-bold mb-6">Author: {author}</h1>
+  <div class="space-y-4">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+</BaseLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <rss version="2.0">
+    <channel>
+      <title>AHE Blog</title>
+      <link>https://example.com</link>
+      <description>Fast, light, SEO‑first blog</description>
+      
+    <item>
+      <title>Hello World</title>
+      <link>https://example.com/posts/hello-world/</link>
+      <guid>https://example.com/posts/hello-world/</guid>
+      <pubDate>Sat, 15 Nov 2025 00:00:00 GMT</pubDate>
+      <description>First post in the fast, light AHE blog</description>
+    </item>
+  
+    </channel>
+  </rss>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Pagination from "../components/Pagination.astro";
+import PostCard from "../components/PostCard.astro";
+import { getCollection } from "astro:content";
+
+const PAGE_SIZE = 10;
+const posts = (await getCollection("posts")).filter(p => !p.data.draft).sort((a,b) => +b.data.date - +a.data.date);
+const page = 1;
+const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+const firstPagePosts = posts.slice(0, PAGE_SIZE);
+---
+<BaseLayout title="AHE Blog" description="Fast, light, SEO‑first blog">
+  <h1 class="text-2xl font-bold mb-6">Latest Posts</h1>
+  <div class="space-y-4">
+    {firstPagePosts.map((post) => <PostCard post={post} />)}
+  </div>
+  <Pagination page={page} totalPages={totalPages} />
+</BaseLayout>

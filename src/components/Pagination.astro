@@ -1,0 +1,14 @@
+---
+export interface Props {
+  page: number;
+  totalPages: number;
+}
+const { page, totalPages } = Astro.props as Props;
+---
+{totalPages > 1 && (
+  <nav aria-label="Pagination" class="flex items-center justify-between mt-6">
+    {page > 1 ? <a href={`/page/${page - 1}/`} class="px-3 py-2 rounded bg-gray-200 dark:bg-gray-800 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-gray-900 dark:text-gray-100 hover:text-white">Prev</a> : <span class="px-3 py-2 rounded bg-gray-100 dark:bg-gray-800 text-gray-400">Prev</span>}
+    <span class="text-sm text-gray-600 dark:text-gray-400">Page {page} of {totalPages}</span>
+    {page < totalPages ? <a href={`/page/${page + 1}/`} class="px-3 py-2 rounded bg-gray-200 dark:bg-gray-800 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-gray-900 dark:text-gray-100 hover:text-white">Next</a> : <span class="px-3 py-2 rounded bg-gray-100 dark:bg-gray-800 text-gray-400">Next</span>}
+  </nav>
+)}
